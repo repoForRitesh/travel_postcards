@@ -1,7 +1,35 @@
 
+import { useState } from 'react'
 import IndiaMap from './components/map/IndiaMap'
+import JourneyView from './components/gallery/JourneyView'
+import type { Trip } from './types/trip'
+import JourneyIntro from './components/animations/JourneyIntro'
 
 function App() {
+  const [activeTrip, setActiveTrip] = useState<Trip | null>(null)
+  const [showIntro, setShowIntro] = useState(false)
+
+  if (activeTrip && showIntro) {
+    return (
+      <JourneyIntro
+        trip={activeTrip}
+        onComplete={() => setShowIntro(false)}
+      />
+    )
+  }
+
+  if (activeTrip) {
+    return (
+      <JourneyView
+        trip={activeTrip}
+        onBack={() => {
+          setActiveTrip(null)
+          setShowIntro(false)
+        }}
+      />
+    )
+  }
+
   return (
     <main className="min-h-screen bg-[#f7f4ec] text-[#292820]">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-8 py-6">
@@ -31,7 +59,12 @@ function App() {
         </p>
 
         <div className="mt-16 w-full max-w-4xl">
-          <IndiaMap />
+          <IndiaMap
+            onTripSelect={(trip) => {
+              setActiveTrip(trip)
+              setShowIntro(true)
+            }}
+          />
         </div>
 
         <p className="mt-8 text-xs tracking-widest text-[#9a927f]">
