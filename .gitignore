@@ -25,3 +25,10 @@ dist/
 *.njsproj
 *.sln
 *.sw?
+
+# Personal travel photographs
+public/images/trips/**
+!public/images/trips/.gitkeep
+
+# Private trip information
+src/data/private/
