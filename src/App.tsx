@@ -1,3 +1,6 @@
+
+import IndiaMap from './components/map/IndiaMap'
+
 function App() {
   return (
     <main className="min-h-screen bg-[#f7f4ec] text-[#292820]">
@@ -18,20 +21,17 @@ function App() {
 
         <h1 className="font-serif text-5xl leading-tight tracking-tight md:text-7xl">
           Every journey leaves
-          <br />a postcard behind.
+          <br />
+          a postcard behind.
         </h1>
 
         <p className="mt-6 max-w-lg text-base leading-7 text-[#827e70]">
-          A little collection of places, photographs and memories gathered along the way.
+          A little collection of places, photographs and memories gathered
+          along the way.
         </p>
 
-        <div className="mt-16 flex min-h-[360px] w-full items-center justify-center rounded-sm border border-[#ded8c9] bg-[#efecdf]">
-          <div className="max-w-sm px-6 text-center">
-            <p className="font-serif text-2xl">The map awaits.</p>
-            <p className="mt-3 text-sm leading-6 text-[#827e70]">
-              Your visited places will find their way here.
-            </p>
-          </div>
+        <div className="mt-16 w-full max-w-4xl">
+          <IndiaMap />
         </div>
 
         <p className="mt-8 text-xs tracking-widest text-[#9a927f]">
