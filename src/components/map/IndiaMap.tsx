@@ -1,19 +1,34 @@
-
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { locations } from '../../data/locations'
 import { createIndiaMapPaths, projectLocations } from '../../utils/mapProjection'
 import type { IndiaStatesData } from '../../types/geo'
 import { trips } from '../../data/trips'
+import type { Trip } from '../../types/trip'
+
 
 const MAP_WIDTH = 900
 const MAP_HEIGHT = 850
 
-function IndiaMap() {
+interface IndiaMapProps {
+  onTripSelect: (trip: Trip) => void
+}
+
+function IndiaMap({ onTripSelect }: IndiaMapProps) {
   const [indiaStates, setIndiaStates] = useState<IndiaStatesData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [hoveredLocation, setHoveredLocation] = useState<string | null>(null)
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
   const [selectedTripId, setSelectedTripId] = useState<string | null>(null)
+  const selectionRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (selectedLocation) {
+      selectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      })
+    }
+  }, [selectedLocation])
 
   useEffect(() => {
     async function loadMapData() {
@@ -185,7 +200,10 @@ function IndiaMap() {
         )}
       </svg>
 
-      <div className="mt-6 min-h-24 text-center">
+      <div
+        ref={selectionRef}
+        className="mt-6 min-h-24 text-center"
+      >
         {!selectedLocation && (
           <p className="text-xs tracking-widest text-[#9a927f]">
             SELECT A MARKER TO EXPLORE
@@ -230,19 +248,29 @@ function IndiaMap() {
                     <span className="text-sm">{trip.year}</span>
                   </button>
                 ))}
-
-                {matchingTrips.length === 1 && (
-                  <p className="text-sm text-[#827e70]">
-                    Journey selected: {matchingTrips[0].title} ({matchingTrips[0].year})
-                  </p>
-                )}
               </div>
             )}
 
-            {selectedTrip && (
+            {matchingTrips.length === 1 && (
               <p className="text-sm text-[#827e70]">
-                Selected journey: {selectedTrip.title}
+                Journey selected: {matchingTrips[0].title} ({matchingTrips[0].year})
               </p>
+            )}
+
+            {selectedTrip && (
+              <div className="space-y-3">
+                <p className="text-sm text-[#827e70]">
+                  Selected journey: {selectedTrip.title}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => onTripSelect(selectedTrip)}
+                  className="border border-[#ad735e] px-6 py-3 text-sm tracking-wide text-[#292820] transition-colors hover:bg-[#ad735e] hover:text-[#f7f4ec]"
+                >
+                  Explore this journey →
+                </button>
+              </div>
             )}
           </div>
         )}
